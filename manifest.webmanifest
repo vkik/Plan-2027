@@ -1,0 +1,19 @@
+{
+ "name": "خطة 2027",
+ "short_name": "خطة 2027",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#E9EEF3",
+ "theme_color": "#1B2A4A",
+ "icons": [
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
