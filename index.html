@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dWvXfpbefGLt/XdI0c/u/3bCSIPe/zyQpLsOUaMgf6A='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1B2A4A">
 <title>خطة 2027</title>
@@ -45,7 +45,7 @@ main{padding-top:8px}
 .sentence{display:block;width:100%;text-align:start;font-size:clamp(23px,4.6vw,36px);font-weight:700;line-height:1.5;padding:14px 0 6px;text-wrap:balance}
 .count{padding-bottom:18px}
 .home{display:grid;gap:18px}
-@media(min-width:960px){.home{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.home .side{position:sticky;top:14px}}
+@media(min-width:700px){.home{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.home .side{position:sticky;top:14px}}
 .prio{display:block;width:100%;text-align:start;padding:12px 0;border-top:1px solid var(--line)}
 .prio:first-of-type{border-top:0}
 .prio .row{display:flex;justify-content:space-between;gap:12px;font-weight:600}
@@ -98,7 +98,7 @@ main{padding-top:8px}
 .hist{display:flex;gap:5px;align-items:flex-end;height:44px;margin-top:14px}
 .hist i{flex:1;background:var(--line);min-height:3px;border-radius:2px 2px 0 0}.hist i.ok{background:var(--water)}
 /* risks */
-.cols{display:grid;gap:18px}@media(min-width:960px){.cols{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}}
+.cols{display:grid;gap:18px}@media(min-width:700px){.cols{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}}
 .mx{display:grid;grid-template-columns:22px repeat(5,1fr);gap:4px;font-size:14px;text-align:center}
 .mx div{min-height:46px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px;border-radius:4px}
 .mx .ax{min-height:22px;color:var(--soft)}
@@ -114,7 +114,7 @@ main{padding-top:8px}
 .water svg{position:absolute;bottom:calc(100% - 1px);left:0;width:100%;height:12px}
 .wt{position:relative;padding:20px;height:100%;display:flex;flex-direction:column}.wt h2{font-size:28px}.wt .lv{margin-top:auto;font-weight:600}
 @media(prefers-reduced-motion:no-preference){.water{transition:height .9s cubic-bezier(.3,1.2,.5,1)}}
-@media(min-width:960px){.cols.even{grid-template-columns:1fr 1fr}}
+@media(min-width:700px){.cols.even{grid-template-columns:1fr 1fr}}
 input.tin[type=text]{border:0;background:none;margin:0;padding:10px 4px;min-height:48px}.tin.dn{text-decoration:line-through;opacity:.7}
 .hab{display:grid;gap:8px;margin-top:10px}.hab button{text-align:start;border:1px solid var(--line);border-radius:6px;background:var(--fill);padding:10px 14px;min-height:56px}.hab b{display:block;font-weight:600;line-height:1.5}
 .hab [aria-pressed=true]{background:#0E6E83;border-color:#0E6E83;color:#fff}
@@ -152,6 +152,23 @@ dialog::backdrop{background:rgba(10,18,36,.6)}
 .empty h2{font-size:30px;margin-bottom:10px}
 @media(prefers-reduced-motion:no-preference){.track i{transition:width .3s}}
 @media print{nav,header button,.btn,.text,#toast{display:none!important}body{background:#fff;padding:0}.layer{print-color-adjust:exact;-webkit-print-color-adjust:exact;break-inside:avoid}.home .side{position:static}}
+/* calendar */
+.seg{display:flex;gap:4px;background:var(--sheet);border-radius:8px;padding:4px;margin-bottom:16px}.seg button{flex:1;min-height:44px;border-radius:6px}.seg [aria-pressed=true]{background:var(--btn);color:var(--btnink);font-weight:700}
+.ch{display:flex;align-items:center;gap:8px;margin-bottom:14px}.ch>div{flex:1;text-align:center}.ch .btn{padding:8px 12px}
+.occ{display:block;color:var(--goldink);font-weight:600}
+.hr{display:grid;grid-template-columns:64px 1fr;align-items:center;border-top:1px solid var(--line)}.hr:first-of-type{border-top:0}.hr label{margin:0;font-weight:500;color:var(--soft);font-size:14px}.hr.nw{background:var(--fill)}.hr.nw label{color:var(--goldink);font-weight:700}
+.wkd{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;width:100%;text-align:start;padding:12px 0;border-top:1px solid var(--line);min-height:76px}.wkd:first-of-type{border-top:0}.wkd .cald{width:72px;align-self:start}.wkd.now .cald{outline:2px solid var(--gold)}.wkd span span{display:block;overflow-wrap:anywhere}
+.mgr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.mgr .wh{text-align:center;font-size:13px;color:var(--soft);padding-bottom:4px}
+.mday{min-height:58px;border:1px solid var(--line);border-radius:6px;background:var(--fill);padding:4px 5px;text-align:start;display:flex;flex-direction:column;overflow:hidden;font-size:13px;line-height:1.45}.mday.now{border:2px solid var(--gold)}.mday .n{display:flex;justify-content:space-between;align-items:baseline;color:var(--soft)}.mday .n b{font-size:16px;color:var(--ink)}
+.mday .lb{display:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dots{display:flex;gap:4px;margin-top:auto;padding-bottom:3px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--water)}.dots .o,.kd .o{background:var(--gold)}.dots .s,.kd .s{background:var(--soft);border-radius:2px}
+.kd{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px}.kd i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--water);margin-inline-end:6px}
+@media(min-width:960px){.mday{min-height:104px;padding:6px 8px}.mday .lb{display:block}.dots{display:none}.mcol{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:18px;align-items:start}}
+.big{font-size:40px;font-weight:700;line-height:1.3;color:var(--water)}
+.rg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:12px}.rg button{min-height:52px;border:1px solid var(--line);border-radius:6px;background:var(--fill);font-weight:600;padding:4px 0}.rg .r3{background:var(--gold);color:#1B2A4A}.rg .r1,.rg .r2{background:#BFE0E4;color:#12333B}.rg [aria-pressed=true]{outline:3px solid var(--water);outline-offset:1px}@media(min-width:600px){.rg{grid-template-columns:repeat(10,1fr)}}
+input[type=password]{display:block;width:100%;margin-top:5px;padding:11px 12px;background:var(--fill);border:1px solid var(--soft);border-radius:6px;font-size:16px;min-height:46px}
+#toast{z-index:9}@media(max-width:430px){nav button{font-size:12px}}
+@media(max-width:959px){.mday{min-height:72px;text-align:center}.mday .n{flex-direction:column;align-items:center;font-size:12px;line-height:1.3}.mday .n b{line-height:1.3}.dots{justify-content:center}.mgr .wh{font-size:11.5px}}
+@media(min-width:960px){.mcol>.mlist{margin-top:0}}
 </style>
 </head>
 <body>
@@ -172,7 +189,7 @@ const face=i=>`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="2
 const WD=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
 const AREAS={work:'العمل',impact:'الأثر',growth:'التطوير',people:'الأسرة والصحة',money:'المال'};
 const LAYERS=['#EDD19D','#E4BE80','#D9A862','#CB9350','#8A4F28','#7A4429','#6A3A2B','#593331','#483038','#38304A','#25304F','#0B5F73'];
-const TABS=[['today','اليوم'],['home','السنة'],['goals','الخطط'],['habits','العادات'],['risks','المخاطر'],['review','المراجعة']];
+const TABS=[['today','اليوم'],['cal','التقويم'],['home','السنة'],['goals','الخطط'],['habits','العادات'],['risks','المخاطر'],['review','المراجعة']];
 const REP={no:'لا يتكرر',week:'كل أسبوع',month:'كل شهر',year:'كل سنة'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const id=()=>Math.random().toString(36).slice(2,10);
@@ -182,7 +199,7 @@ const today=()=>iso(new Date());
 const nice=s=>{if(!s)return'بلا موعد';const d=day(s);return d.getDate()+' '+MON[d.getMonth()]+(d.getFullYear()!==Y?' '+d.getFullYear():'')};
 const plural=(n,one,two,few,many)=>n===1?one:n===2?two:(n%100>=3&&n%100<=10)?n+' '+few:n+' '+many;
 const days=n=>plural(n,'يوم واحد','يومان','أيام','يومًا');
-const blank=()=>({v:1,line:'',goals:[],parked:[],habits:[],risks:[],impact:[],reviews:{},days:{},events:[],cups:8,hide:{},exported:'',changed:''});
+const blank=()=>({v:1,line:'',goals:[],parked:[],habits:[],risks:[],impact:[],reviews:{},days:{},ram:{},ram0:'',rlen:0,events:[],cups:8,hide:{},exported:'',changed:''});
 let S=null,tab='today',canSave=true,open=new Set(),undoS=null,tT,rm=null,theme='';
 
 /* تنظيف أي ملف مستورد: لا يُقبل إلا الشكل المعروف */
@@ -200,11 +217,13 @@ function clean(o){
   r.impact=arr(o.impact).map(x=>({id:k(x.id),t:s(x.t),date:dt(x.date),proof:s(x.proof)}));
   if(o.reviews&&typeof o.reviews==='object')for(let m=0;m<12;m++){const x=o.reviews[m];if(x&&typeof x==='object')r.reviews[m]={a:s(x.a,3000),b:s(x.b,3000),c:s(x.c,3000)}}
   r.events=arr(o.events).map(e=>({id:k(e.id),t:s(e.t,200),date:dt(e.date),time:/^\d\d:\d\d$/.test(e.time)?e.time:'',rep:REP[e.rep]?e.rep:'no'})).filter(e=>e.date);
-  if(o.days&&typeof o.days==='object')for(const d of Object.keys(o.days).filter(dt)){const x=o.days[d]||{};r.days[d]={top:[0,1,2].map(i=>({t:s(x.top?.[i]?.t,200),d:!!x.top?.[i]?.d})),note:s(x.note,2000),water:n(x.water,0,30,0),mood:n(x.mood,0,5,0),am:cn(x.am,'am'),pm:cn(x.pm,'pm')}}
+  if(o.days&&typeof o.days==='object')for(const d of Object.keys(o.days).filter(dt)){const x=o.days[d]||{};r.days[d]={top:[0,1,2].map(i=>({t:s(x.top?.[i]?.t,200),d:!!x.top?.[i]?.d})),note:s(x.note,2000),water:n(x.water,0,30,0),mood:n(x.mood,0,5,0),am:cn(x.am,'am'),pm:cn(x.pm,'pm'),hrs:Object.fromEntries(HRS.map(h=>[h,s(x.hrs?.[h],200)]).filter(q=>q[1]))}}
+  if(o.ram&&typeof o.ram==='object')for(const d of Object.keys(o.ram).filter(dt)){const x=o.ram[d]||{};r.ram[d]={f:x.f?1:0,t:x.t?1:0,c:x.c?1:0,p:n(x.p,0,604,0)}}
+  r.ram0=[-1,0,1].map(i=>add(R0,i)).includes(o.ram0)?o.ram0:'';r.rlen=[29,30].includes(o.rlen)?o.rlen:0;
   r.cups=n(o.cups,1,20,8);for(const q of['adh','water','mood'])if(o.hide?.[q])r.hide[q]=true;
   return r}
-function load(){try{const t=localStorage.getItem(KEY);if(t)S=clean(JSON.parse(t));theme=localStorage.getItem(KEY+'-theme')||''}catch{canSave=false}}
-function save(){if(!S)return;S.changed=today();try{localStorage.setItem(KEY,JSON.stringify(S));canSave=true}catch{canSave=false}}
+function load(){try{const t=localStorage.getItem(KEY);if(t){const o=JSON.parse(t);if(isEnc(o))locked=true;else S=clean(o)}theme=localStorage.getItem(KEY+'-theme')||''}catch{canSave=false}}
+function save(){if(!S)return;S.changed=today();if(ck){pend=true;pump();return}try{localStorage.setItem(KEY,JSON.stringify(S));canSave=true}catch{canSave=false}}
 function setTheme(){const d=theme?theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;document.documentElement.dataset.theme=d?'dark':'light'}
 function toast(m,undo){clearTimeout(tT);const t=$('#toast');t.innerHTML='<span>'+esc(m)+'</span>'+(undo?'<button data-a="undo">تراجع</button>':'');t.hidden=false;tT=setTimeout(()=>t.hidden=true,undo?8000:3500)}
 function snap(){undoS=JSON.stringify(S)}
@@ -213,14 +232,52 @@ const prog=g=>g.target?Math.min(100,Math.floor(g.cur/g.target*100)):g.steps.leng
 const all=()=>S.goals.flatMap(g=>g.steps.map(s=>({g,s}))).sort((a,b)=>(a.s.due||'9')<(b.s.due||'9')?-1:1);
 const late=s=>!s.done&&s.due&&s.due<today();
 const add=(k,n)=>{const d=day(k);d.setDate(d.getDate()+n);return iso(d)};
-let HJ=null;try{HJ=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long'})}catch{}
-const hijri=k=>{if(!HJ)return'';const p=Object.fromEntries(HJ.formatToParts(day(k)).map(x=>[x.type,x.value]));return p.day+' '+p.month};
 const WL=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 /* الموعد الشهري في يوم 31 يقع في آخر يوم من الأشهر الأقصر */
 const occurs=(e,k)=>{if(k<e.date)return false;if(k===e.date)return true;const a=day(e.date),b=day(k),end=new Date(b.getFullYear(),b.getMonth()+1,0).getDate(),same=b.getDate()===Math.min(a.getDate(),end);return e.rep==='week'?a.getDay()===b.getDay():e.rep==='month'?same:e.rep==='year'?same&&a.getMonth()===b.getMonth():false};
 const upcoming=n=>{const o=[],t=today();for(let i=0;i<366&&o.length<n;i++){const k=add(t,i);S.events.filter(e=>occurs(e,k)).sort((a,b)=>a.time<b.time?-1:1).forEach(e=>o.push([k,e]))}return o.slice(0,n)};
-const D0=k=>S.days[k]??={top:[0,1,2].map(()=>({t:'',d:false})),note:'',water:0,mood:0,am:ADH.am.map(()=>0),pm:ADH.pm.map(()=>0)};
+const D0=k=>S.days[k]??={top:[0,1,2].map(()=>({t:'',d:false})),note:'',hrs:{},water:0,mood:0,am:ADH.am.map(()=>0),pm:ADH.pm.map(()=>0)};
 const week=()=>{const n=day(today());return add(today(),-((n.getDay()+1)%7))};
+/* ---- القفل والتشفير: AES-256-GCM، والمفتاح مشتق من الرمز بـ PBKDF2 ---- */
+const ITER=600000;let ck=null,locked=false,pend=false,run=null;
+const b64=u=>{let s='';for(const x of u)s+=String.fromCharCode(x);return btoa(s)},ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const canLock=()=>!!(globalThis.crypto&&crypto.subtle);
+const derive=async(p,salt,it)=>{p=p.normalize('NFKC').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);
+  return{salt,it,key:await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:it,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}};
+const seal=async(c,t)=>{const iv=crypto.getRandomValues(new Uint8Array(12)),x=await crypto.subtle.encrypt({name:'AES-GCM',iv},c.key,new TextEncoder().encode(t));return JSON.stringify({enc:1,it:c.it,salt:b64(c.salt),iv:b64(iv),ct:b64(new Uint8Array(x))})};
+const isEnc=o=>!!o&&o.enc===1&&typeof o.ct==='string'&&typeof o.salt==='string'&&typeof o.iv==='string'&&o.it>=1e5&&o.it<=5e6;
+/* يعيد null إن كان الرمز خاطئًا أو الملف معدّلًا */
+const unseal=async(o,p)=>{try{const c=await derive(p,ub(o.salt),o.it),t=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(o.iv)},c.key,ub(o.ct)),d=clean(JSON.parse(new TextDecoder().decode(t)));return d&&{c,d}}catch{return null}};
+function pump(){return run??=(async()=>{while(pend){pend=false;if(!S||!ck)break;const c=ck,e=await seal(c,JSON.stringify(S));if(!S||!ck)break;if(c!==ck){pend=true;continue}try{localStorage.setItem(KEY,e);canSave=true}catch{canSave=false}}})().finally(()=>{run=null;if(pend&&ck&&S)return pump()})}
+const raw=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}};
+async function lockNow(){if(!ck)return;if(pend||run)await pump();if(!canSave){toast('تعذّر الحفظ، فلم يُقفل التطبيق. احفظ نسخة أولًا.');return}location.reload()}
+function ask(title,text,two,btn,fn){const d=$('#dlg');d.innerHTML=`<form><h2 id="dt">${title}</h2><p class="muted" style="margin-top:8px">${text}</p><label>الرمز<input type="password" name="p" autocomplete="${two?'new-password':'current-password'}" maxlength="200" required></label>${two?'<label>أعد كتابة الرمز<input type="password" name="q" autocomplete="new-password" maxlength="200" required></label>':''}<p class="late" role="alert" style="min-height:28px;margin-top:8px"></p><div class="acts" style="margin-top:0"><button class="btn">${btn}</button><button class="btn alt" type="button" data-a="closed">إلغاء</button></div></form>`;
+  const F=d.querySelector('form'),er=F.querySelector('[role=alert]'),B=F.querySelector('.btn');
+  F.onsubmit=async e=>{e.preventDefault();if(B.disabled)return;const p=F.elements.p.value;if(two&&p.length<8){er.textContent='اكتب 8 خانات على الأقل.';return}if(two&&p!==F.elements.q.value){er.textContent='الرمزان غير متطابقين.';return}
+    B.disabled=true;er.textContent='';const m=await fn(p);B.disabled=false;if(m)er.textContent=m;else if(F.isConnected)d.close()};
+  if(!d.open)d.showModal()}
+addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;let n=false;try{n=isEnc(JSON.parse(e.newValue))}catch{}if(n!==(!!ck||locked))location.reload()});
+let act=Date.now();for(const q of['pointerdown','keydown'])addEventListener(q,()=>act=Date.now(),true);
+const idle=()=>{if(ck&&Date.now()-act>($('#dlg').open?30:10)*6e4)lockNow()};setInterval(idle,2e4);let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hid=Date.now();return}if(ck&&hid&&Date.now()-hid>($('#dlg').open?30:2)*6e4)lockNow();else idle()});
+
+/* ---- الهجري ورمضان والمناسبات ---- */
+const HM=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+let HF=null;try{HF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'})}catch{}
+const hc={},uq=k=>hc[k]??=(()=>{if(!HF)return{};const o={};for(const p of HF.formatToParts(day(k)))o[p.type]=+p.value;return{d:o.day,m:o.month,y:o.year}})();
+const gap=(a,b)=>Math.round((day(b)-day(a))/864e5);
+const findH=(m,d,f)=>{for(let i=0;i<366;i++){const k=add(Y+'-01-01',i),h=uq(k);if(h.m===m&&h.d===d)return k}return f};
+const R0=findH(9,1,'2027-02-08'),E0=findH(10,1,'2027-03-09'),Q0=findH(11,1,'2027-04-08');
+const rs=()=>S?.ram0||R0,eid=()=>S?.rlen?add(rs(),S.rlen):S?.ram0?add(rs(),30):E0,rDays=()=>S?.rlen||30;
+const hj=k=>{const a=rs(),e=eid(),h=uq(k);if(k>=a&&k<e)return{d:gap(a,k)+1,m:9};if(k>=e&&k<Q0)return{d:gap(e,k)+1,m:10};if(k<a&&k.startsWith(Y+'-02')&&h.m===9)return{d:30,m:8};return h};
+const hijri=k=>{const h=hj(k);return h.d?h.d+' '+HM[h.m-1]:''};
+const occ=k=>{const o=[],h=uq(k);if(k===rs())o.push(['أول رمضان',!S.ram0]);if(k===eid())o.push(['عيد الفطر',!S.rlen]);if(h.m===12&&h.d===9)o.push(['يوم عرفة',1]);if(h.m===12&&h.d===10)o.push(['عيد الأضحى',1]);if(h.m===1&&h.d===1)o.push(['رأس السنة الهجرية',1]);
+  if(k.endsWith('-06-26'))o.push(['ذكرى 26 يونيو',0]);if(k.endsWith('-07-01'))o.push(['عيد الاستقلال والوحدة',0]);return o};
+const occH=k=>occ(k).map(([t,e])=>`<span class="occ">${t}${e?' <span class="small">(متوقع)</span>':''}</span>`).join('');
+const evs=k=>S.events.filter(e=>occurs(e,k)).sort((a,b)=>a.time<b.time?-1:1),dues=k=>all().filter(x=>x.s.due===k);
+const HRS=[...Array(19)].map((_,i)=>i+5),hl=h=>(h>12?h-12:h)+(h<12?' ص':' م');
+const rq=k=>S.ram[k]||{f:0,t:0,c:0,p:0},rPages=()=>Object.values(S.ram).reduce((a,x)=>a+x.p,0);
+let cv='day',cd=today(),rd='';
 let lastLevel=0,Z=null;
 const adN=(w,k)=>ADH[w].filter((z,i)=>(S.days[k]?.[w]?.[i]||0)>=z[1]).length;
 function stepRow(g,s,showGoal){
@@ -233,15 +290,40 @@ today(){
   let a=0,b=0;for(const h of S.habits){a+=Math.min(h.target,W.filter(k=>h.log[k]).length);b+=h.target}
   const pc=b?Math.round(a/b*100):0,open_=all().filter(x=>!x.s.done),soon=open_.filter(x=>x.s.due&&x.s.due<=add(t,7)),L=(soon.length?soon:open_.slice(0,3)).slice(0,6),E=upcoming(4);
   const ago=k=>{const n=Math.round((day(k)-day(t))/864e5);return n===0?'اليوم':n===1?'غدًا':n===2?'بعد يومين':'بعد '+days(n)};
-  return `<section class="well"><div class="water" id="lvl" data-p="${pc}" style="height:${lastLevel*.62+6}%"><svg viewBox="0 0 400 12" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 8q25-10 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0v5H0z"/></svg></div><div class="wt"><h2>${WL[day(t).getDay()]} ${nice(t)}</h2><p>${hijri(t)}</p><p class="lv">${b?`منسوب الأسبوع: ${a} من ${b} مرة`:'أضف عادة ليرتفع الماء'}</p></div></section>
+  return `<section class="well"><div class="water" id="lvl" data-p="${pc}" style="height:${lastLevel*.62+6}%"><svg viewBox="0 0 400 12" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 8q25-10 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0v5H0z"/></svg></div><div class="wt"><h2>${WL[day(t).getDay()]} ${nice(t)}</h2><p>${hijri(t)}${occ(t).map(x=>'، '+x[0]).join('')}${t<rs()&&gap(t,rs())<=60?`، باقٍ على رمضان ${days(gap(t,rs()))}`:''}</p><p class="lv">${b?`منسوب الأسبوع: ${a} من ${b} مرة`:'أضف عادة ليرتفع الماء'}</p></div></section>
   ${S.hide.adh?'':`<div class="adt">${[['am','أذكار الصباح'],['pm','أذكار المساء']].map(([w,l])=>{const c=adN(w,t),N=ADH[w].length;return `<button data-a="adh" data-w="${w}" data-f="z${w}"><b>${l}</b><span class="small">${c===N?'اكتملت':`${c} من ${N}`}</span><span class="track"><i style="width:${c/N*100}%"></i></span></button>`}).join('')}</div>`}
   <div class="cols even"><div class="stack"><section class="sheet"><h2 style="margin-bottom:6px">أهم ثلاثة اليوم</h2>${[0,1,2].map(i=>{const x=d.top[i]||{};return `<div class="step"><button class="tick" role="checkbox" aria-checked="${!!x.d}" aria-label="إنجاز المهمة ${i+1}" data-a="top" data-i="${i}" data-f="tk${i}"><span></span></button><input class="tin ${x.d?'dn':''}" type="text" maxlength="200" data-top="${i}" aria-label="المهمة ${i+1}" placeholder="${['ما أهم شيء اليوم؟','وبعده؟','وإن بقي وقت؟'][i]}" value="${esc(x.t)}"></div>`}).join('')}</section>
   <section class="sheet"><h2>عادات اليوم</h2><div class="hab">${S.habits.map(h=>{const c=W.filter(k=>h.log[k]).length;return `<button aria-pressed="${!!h.log[t]}" data-a="log" data-i="${h.id}" data-day="${t}" data-f="h${h.id}"><b>${esc(h.name)}</b><span class="small">${h.log[t]?'تمت اليوم، ':''}${c} من ${h.target} هذا الأسبوع</span></button>`}).join('')||'<p class="muted">لا توجد عادات بعد.</p>'}</div></section></div>
   <div class="stack"><section class="sheet"><h2>${soon.length?'خطوات حان موعدها':'أقرب الخطوات'}</h2><div style="margin-top:6px">${L.map(x=>stepRow(x.g,x.s,1)).join('')||'<p class="muted">لا توجد خطوات مفتوحة.</p>'}</div></section>
+  <section class="sheet"><div class="bar"><h2>جدول اليوم</h2><button class="btn alt" data-a="cday" data-day="${t}">فتح الساعات</button></div>${HRS.filter(h=>d.hrs?.[h]?.trim()).map(h=>`<p>${hl(h)}: ${esc(d.hrs[h])}</p>`).join('')||'<p class="muted">لم توزّع ساعات اليوم بعد.</p>'}</section>
   <section class="sheet"><div class="bar"><h2>المواعيد</h2><button class="btn alt" data-a="event">إضافة موعد</button></div>${E.map(([k,e])=>`<button class="item" data-a="event" data-i="${e.id}"><span class="cald"><b>${day(k).getDate()}</b>${MON[day(k).getMonth()]}</span><span><b>${esc(e.t)}</b><br><span class="small muted">${ago(k)}${e.time?'، '+e.time:''}${e.rep!=='no'?'، '+REP[e.rep]:''}</span></span></button>`).join('')||'<p class="muted">لا توجد مواعيد قادمة.</p>'}</section>
   ${S.hide.water?'':`<section class="sheet"><div class="bar" style="margin:0"><h2>الماء</h2><span class="muted">${d.water||0} من ${S.cups} أكواب</span></div><div class="cups" aria-hidden="true">${[...Array(Math.max(S.cups,d.water||0))].map((_,i)=>`<svg viewBox="0 0 24 30" class="${i<(d.water||0)?'f':''}"><path class="w" d="M4.500 9h15l-1.800 17h-11.400z"/><path class="g" d="M3 2h18l-2.600 26H5.600z"/></svg>`).join('')}</div><div class="acts"><button class="btn" data-a="water" data-n="1" data-f="w+">شربت كوبًا</button><button class="btn alt" data-a="water" data-n="-1" data-f="w-" ${d.water?'':'disabled'}>إنقاص كوب</button></div></section>`}
   ${S.hide.mood?'':`<section class="sheet"><h2>المزاج</h2><div class="moods" role="group" aria-label="كيف حالك اليوم؟">${MOOD.map((m,i)=>`<button data-a="mood" data-n="${i+1}" data-f="m${i}" aria-pressed="${d.mood===i+1}">${face(i)}${m}</button>`).join('')}</div></section>`}
   <section class="sheet"><label for="dn" style="margin:0"><h2>ملاحظة اليوم</h2></label><textarea id="dn" placeholder="ما الذي تعلمته أو أنجزته اليوم؟">${esc(d.note)}</textarea></section></div></div>`},
+cal(){
+  const t=today(),W=[['day','يوم'],['week','أسبوع'],['month','شهر'],['ram','رمضان']],seg=`<div class="seg" role="group" aria-label="طريقة العرض">${W.map(([k,l])=>`<button data-a="cv" data-k="${k}" data-f="cv${k}" aria-pressed="${cv===k}">${l}</button>`).join('')}</div>`;
+  const head=(a,b)=>`<div class="ch"><button class="btn alt" data-a="cgo" data-n="-1" data-f="c-">السابق</button><div><h2>${a}</h2><p class="small muted">${b}</p></div><button class="btn alt" data-a="cgo" data-n="1" data-f="c+">التالي</button></div>`;
+  const back=cd===t?'':'<p style="text-align:center;margin-top:-8px"><button class="text" data-a="cday">العودة إلى اليوم</button></p>';
+  if(cv==='day'){const d=S.days[cd]||{top:[{},{},{}],note:'',hrs:{}},E1=evs(cd),L=dues(cd),nh=cd===t?new Date().getHours():-1;
+    return seg+head(`${WL[day(cd).getDay()]} ${nice(cd)}`,hijri(cd)+occ(cd).map(x=>'، '+x[0]).join(''))+back+`<div class="cols even"><div class="stack"><section class="sheet"><h2 style="margin-bottom:6px">أهم ثلاثة</h2>${[0,1,2].map(i=>{const x=d.top[i]||{};return `<div class="step"><button class="tick" role="checkbox" aria-checked="${!!x.d}" aria-label="إنجاز المهمة ${i+1}" data-a="top" data-day="${cd}" data-i="${i}" data-f="tk${i}"><span></span></button><input class="tin ${x.d?'dn':''}" type="text" maxlength="200" data-top="${i}" data-day="${cd}" aria-label="المهمة ${i+1}" value="${esc(x.t)}"></div>`}).join('')}</section>
+    <section class="sheet"><div class="bar"><h2>المواعيد والخطوات</h2><button class="btn alt" data-a="event">إضافة موعد</button></div>${E1.map(e=>`<button class="item" data-a="event" data-i="${e.id}"><span><b>${esc(e.t)}</b>${e.time||e.rep!=='no'?`<br><span class="small muted">${[e.time,e.rep!=='no'?REP[e.rep]:''].filter(Boolean).join('، ')}</span>`:''}</span></button>`).join('')}${L.map(x=>stepRow(x.g,x.s,1)).join('')}${E1.length+L.length?'':'<p class="muted">لا مواعيد ولا خطوات في هذا اليوم.</p>'}</section>
+    <section class="sheet"><label for="cn" style="margin:0"><h2>ملاحظة</h2></label><textarea id="cn" maxlength="2000">${esc(d.note)}</textarea></section></div>
+    <section class="sheet"><h2 style="margin-bottom:6px">الساعات</h2>${HRS.map(h=>`<div class="hr ${h===nh?'nw':''}"><label for="h${h}">${hl(h)}</label><input class="tin" type="text" id="h${h}" data-hr="${h}" maxlength="200" enterkeyhint="next" value="${esc(d.hrs?.[h])}"></div>`).join('')}</section></div>`}
+  if(cv==='week'){const w=add(cd,-((day(cd).getDay()+1)%7));
+    return seg+head('الأسبوع',`${nice(w)} إلى ${nice(add(w,6))}`)+back+`<section class="sheet">${[...Array(7)].map((_,i)=>{const k=add(w,i),d=S.days[k],o=[occH(k)];evs(k).forEach(e=>o.push(`<span><b>${e.time?e.time+' ':''}${esc(e.t)}</b></span>`));dues(k).forEach(x=>o.push(`<span>${x.s.done?'تمت: ':'خطوة: '}${esc(x.s.t)}</span>`));if(d){d.top.forEach(x=>x.t.trim()&&o.push(`<span>${esc(x.t)}${x.d?' (تم)':''}</span>`));HRS.forEach(h=>d.hrs?.[h]?.trim()&&o.push(`<span class="small">${hl(h)}: ${esc(d.hrs[h])}</span>`))}
+    return `<button class="wkd ${k===t?'now':''}" data-a="cday" data-day="${k}"><span class="cald">${WL[day(k).getDay()]}<b>${day(k).getDate()}</b>${hijri(k)}</span><span>${o.join('')||'<span class="muted small">لا شيء مجدول</span>'}</span></button>`}).join('')}</section>`}
+  if(cv==='month'){const a=day(cd),y=a.getFullYear(),m=a.getMonth(),len=new Date(y,m+1,0).getDate(),off=(new Date(y,m,1).getDay()+1)%7,K=[...Array(len)].map((_,i)=>iso(new Date(y,m,i+1))),h1=hj(K[0]),h2=hj(K[len-1]),li=[];
+    const g=K.map((k,i)=>{const o=occ(k),e=evs(k),s=dues(k);o.forEach(x=>li.push([k,x[0]+(x[1]?' (متوقع)':''),1]));e.forEach(x=>li.push([k,x.t]));s.forEach(x=>li.push([k,x.s.t+(x.s.done?' (تم)':'')]));
+      return `<button class="mday ${k===t?'now':''}" data-a="cday" data-day="${k}" aria-label="${WL[day(k).getDay()]} ${nice(k)}، ${o.length+e.length+s.length} بنود"><span class="n"><b>${i+1}</b>${hj(k).d||''}</span>${[...o.map(x=>`<span class="lb occ">${x[0]}</span>`),...e.map(x=>`<span class="lb"><b>${esc(x.t)}</b></span>`),...s.map(x=>`<span class="lb">${esc(x.s.t)}</span>`)].slice(0,3).join('')}<span class="dots">${o.length?'<i class="o"></i>':''}${e.length?'<i></i>':''}${s.length?'<i class="s"></i>':''}</span></button>`}).join('');
+    return seg+head(`${MON[m]} ${y}`,h1.m?`${HM[h1.m-1]} إلى ${HM[h2.m-1]}`:'')+`<div class="mcol stack"><section class="sheet"><div class="mgr">${[6,0,1,2,3,4,5].map(i=>`<span class="wh">${WD[i]}</span>`).join('')}${'<i></i>'.repeat(off)}${g}</div><p class="kd small muted"><span><i class="o"></i>مناسبة</span><span><i></i>موعد</span><span><i class="s"></i>خطوة</span></p></section><section class="sheet mlist"><h2>في هذا الشهر</h2>${li.map(([k,x,o])=>`<button class="item" data-a="cday" data-day="${k}"><span class="cald"><b>${day(k).getDate()}</b>${WD[day(k).getDay()]}</span><span class="${o?'occ':''}">${esc(x)}</span></button>`).join('')||'<p class="muted">لا مواعيد ولا مناسبات.</p>'}</section></div>`}
+  /* رمضان */
+  const a=rs(),e=eid(),N=rDays(),pg=rPages(),left=Math.max(0,604-pg),K=[...Array(N)].map((_,i)=>add(a,i)),on=t>=a&&t<e;
+  if(!K.includes(rd))rd=on?t:t>=e?K[N-1]:K[0];
+  const q=rq(rd),sum=x=>K.filter(k=>rq(k)[x]).length,rem=on?gap(t,e):N,lock=rd>t;
+  return seg+`<div class="cols even"><div class="stack"><section class="sheet"><h2>رمضان 1448</h2>${t<a?`<p class="big">${days(gap(t,a))}</p><p class="muted">باقٍ على رمضان، ${WL[day(a).getDay()]} ${nice(a)}${S.ram0?'':' (متوقع)'}</p>`:on?`<p class="big">اليوم ${gap(a,t)+1}</p><p class="muted">باقٍ على العيد ${days(gap(t,e))}${S.rlen?'':' (متوقع)'}</p>`:'<p class="muted" style="margin-top:8px">انتهى رمضان، تقبّل الله منك.</p>'}</section>
+  <section class="sheet"><div class="bar" style="margin:0"><h2>الختمة</h2><b>${pg} من 604 صفحات</b></div><span class="track" style="display:block"><i style="width:${Math.min(100,pg/604*100)}%"></i></span><p class="muted small" style="margin-top:8px">${!left?'أتممت ختمة كاملة.':t>=e?`بقيت ${left} صفحة.`:`بقيت ${left} صفحة. اقرأ ${Math.ceil(left/Math.max(1,rem))} صفحة يوميًا لتختم قبل العيد.`}</p></section>
+  <section class="sheet"><h2>بداية الشهر ونهايته</h2><p class="muted small">التواريخ متوقعة حسب تقويم أم القرى. عدّلها عند إعلان الرؤية.</p><div class="two"><label>أول رمضان<select id="ram0"><option value="">${nice(R0)} (متوقع)</option>${[-1,0,1].map(i=>add(R0,i)).map(k=>`<option value="${k}" ${S.ram0===k?'selected':''}>${WD[day(k).getDay()]} ${nice(k)}</option>`).join('')}</select></label><label>عدد الأيام<select id="rlen"><option value="0">لم يُعلن</option>${[29,30].map(n=>`<option value="${n}" ${S.rlen===n?'selected':''}>${n}</option>`).join('')}</select></label></div></section></div>
+  <section class="sheet"><h2>أيام رمضان</h2><p class="muted small">صيام ${sum('f')}، تراويح ${sum('t')}، صدقة ${sum('c')}</p><div class="rg">${K.map((k,i)=>{const x=rq(k);return `<button class="r${x.f+x.t+x.c}" data-a="rday" data-day="${k}" data-f="r${k}" aria-pressed="${k===rd}" aria-label="${i+1} رمضان، أُنجز ${x.f+x.t+x.c} من 3">${i+1}</button>`}).join('')}</div><h3 style="margin-top:20px">${gap(a,rd)+1} رمضان، ${WL[day(rd).getDay()]} ${nice(rd)}</h3>${lock?'<p class="muted small">يمكنك التسجيل عندما يحين هذا اليوم.</p>':''}<div class="hab">${[['f','الصيام'],['t','التراويح'],['c','الصدقة']].map(([x,l])=>`<button data-a="rtog" data-k="${x}" data-f="rt${x}" aria-pressed="${!!q[x]}" ${lock?'disabled':''}><b>${l}</b></button>`).join('')}</div><label>صفحات القرآن في هذا اليوم<input type="number" id="rp" min="0" max="604" inputmode="numeric" value="${q.p||''}" ${lock?'disabled':''}></label></section></div>`},
 home(){
   const t=today(),d0=day(Y+'-01-01'),d1=day(Y+'-12-31'),now=day(t);
   const until=Math.round((d0-now)/864e5),left=Math.round((d1-now)/864e5);
@@ -284,6 +366,10 @@ review(){
 };
 function render(){
   const f=document.activeElement?.dataset?.f;
+  document.querySelectorAll('header button').forEach(b=>b.hidden=locked);
+  if(locked){$('#nav').style.display='none';$('#v').innerHTML='<section class="empty"><h2>خطتك مقفلة</h2><p class="muted">بياناتك مشفّرة على هذا الجهاز.</p><form id="ul"><label>الرمز<input type="password" name="p" autocomplete="current-password" maxlength="200" required></label><p class="late" role="alert" style="min-height:28px;margin-top:8px"></p><button class="btn">فتح</button></form><p style="margin-top:28px"><button class="text" data-a="forgot">نسيت الرمز</button></p></section>';
+    const F=$('#ul'),er=F.querySelector('[role=alert]'),B=F.querySelector('button');F.elements.p.focus();
+    F.onsubmit=async e=>{e.preventDefault();if(B.disabled)return;B.disabled=true;er.textContent='';const o=raw(),r=isEnc(o)&&canLock()?await unseal(o,F.elements.p.value):null;B.disabled=false;if(!r){er.textContent=canLock()?'الرمز غير صحيح.':'هذا المتصفح لا يتيح فك التشفير هنا.';F.elements.p.select();return}ck=r.c;S=r.d;locked=false;act=Date.now();render()};return}
   $('#nav').hidden=!S;$('#nav').style.display=S?'':'none';
   $('#nav').innerHTML=TABS.map(([k,l])=>`<button data-a="tab" data-t="${k}" ${k===tab?'aria-current="page"':''}>${l}</button>`).join('');
   $('#v').innerHTML=S?V[tab]():`<section class="empty"><h2>سنتك كاملة في صفحة واحدة</h2><p class="muted">ثلاث أولويات، وخطوات بمواعيد، ومراجعة كل شهر. تُحفظ خطتك في هذا المتصفح فقط ولا تُرسل إلى أي مكان.</p><div class="acts"><button class="btn" data-a="import">استيراد خطتي</button><button class="btn alt" data-a="fresh">البدء بخطة فارغة</button></div></section>`;
@@ -308,7 +394,7 @@ const E={
 park:list('parked','تأجيل فكرة',x=>[['t','الفكرة','text',x.t,1],['when','متى تعود إليها؟','text',x.when]],()=>({})),
 habit:list('habits','إضافة عادة',x=>[['name','العادة','text',x.name,1],['target','كم مرة في الأسبوع؟','sel',x.target,[1,2,3,4,5,6,7].map(n=>[n,n])]],()=>({target:3})),
 risk:list('risks','إضافة خطر',x=>[['t','الخطر','text',x.t,1],['p','الاحتمال (1 إلى 5)','sel',x.p,N15],['i','الأثر (1 إلى 5)','sel',x.i,N15],['trigger','علامة الإنذار','area',x.trigger],['resp','الاستجابة','area',x.resp],['closed','أُغلق هذا الخطر','chk',x.closed]],()=>({p:3,i:3})),
-event:list('events','إضافة موعد',x=>[['t','الموعد','text',x.t,1],['date','التاريخ','date',x.date,2],['time','الوقت','time',x.time],['rep','التكرار','sel',x.rep,Object.entries(REP)]],()=>({date:today(),rep:'no'})),
+event:list('events','إضافة موعد',x=>[['t','الموعد','text',x.t,1],['date','التاريخ','date',x.date,2],['time','الوقت','time',x.time],['rep','التكرار','sel',x.rep,Object.entries(REP)]],()=>({date:tab==='cal'&&cv==='day'?cd:today(),rep:'no'})),
 impact:list('impact','تسجيل أثر',x=>[['t','القرار الذي تغيّر','area',x.t,1],['date','التاريخ','date',x.date],['proof','الدليل','text',x.proof]],()=>({date:today()}))};
 /* الخطة بطريقة SMART */
 const SM=[['S','محددة',g=>g.spec],['M','قابلة للقياس',g=>+g.target>0||g.proof],['A','قابلة للتحقيق',g=>g.ach],['R','ذات صلة',g=>g.why],['T','محددة بزمن',g=>g.to]];
@@ -357,8 +443,20 @@ function drawZ(){
   const{w,i}=Z,k=today(),L=ADH[w],z=L[i],c=S.days[k]?.[w]?.[i]||0,ok=c>=z[1],N=adN(w,k),d=$('#dlg');
   d.innerHTML=`<div class="bar"><h2 id="dt">${w==='am'?'أذكار الصباح':'أذكار المساء'}</h2><button class="btn alt" data-a="closed">إغلاق</button></div><p class="small muted" role="status">${N===L.length?'اكتملت الأذكار، تقبّل الله منك.':`الذكر ${i+1} من ${L.length}، واكتمل ${N}`}</p><span class="track" style="display:block"><i style="width:${N/L.length*100}%"></i></span><div class="zt" tabindex="0" lang="ar">${esc(z[0])}</div><p class="small muted" style="text-align:center">${esc(z[2])}</p><div class="zb"><button class="btn alt" data-a="zgo" data-n="-1">السابق</button><button class="zc ${ok?'ok':''}" data-a="ztap" aria-label="عدّ، ${ok?'اكتمل':'بقي '+(z[1]-c)}"><b>${ok?'تم':z[1]-c}</b>${ok?'':'<span>اضغط للعد</span>'}</button><button class="btn alt" data-a="zgo" data-n="1">التالي</button></div><div style="text-align:center"><button class="text" data-a="zreset">إعادة العد من البداية</button></div>`}
 const A={
+cv(b){cv=b.dataset.k;render()},
+cday(b){cd=b.dataset.day||today();if(b.dataset.day||cv==='ram'){cv='day';scrollTo(0,0)}tab='cal';render()},
+cgo(b){const n=+b.dataset.n;if(cv==='month'){const d=day(cd);cd=iso(new Date(d.getFullYear(),d.getMonth()+n,1))}else cd=add(cd,cv==='week'?7*n:n);render()},
+rday(b){rd=b.dataset.day;render()},
+rtog(b){const x=S.ram[rd]??={f:0,t:0,c:0,p:0};x[b.dataset.k]=x[b.dataset.k]?0:1;commit()},
+lockset(){if(!canLock()){toast('هذا المتصفح لا يتيح التشفير هنا. افتح التطبيق في Chrome أو Edge.');return}
+  ask('قفل التطبيق برمز','تُشفَّر خطتك على هذا الجهاز ولا تُفتح إلا بالرمز. اجعله جملة قصيرة يصعب تخمينها. <b>إن نسيته فلا توجد طريقة لاستعادة الخطة</b>، فاحفظه في مكان آمن.',1,'تفعيل القفل',async p=>{
+    const c=await derive(p,crypto.getRandomValues(new Uint8Array(16)),ITER);ck=c;pend=true;await pump();const o=raw();
+    if(!isEnc(o)||!await unseal(o,p)){ck=null;save();return'تعذّر تفعيل القفل، وخطتك باقية كما كانت.'}toast('فُعّل القفل. يُقفل التطبيق بعد 10 دقائق بلا استخدام، أو دقيقتين خارجه.')})},
+lockoff(){ask('إزالة القفل','ستُحفظ خطتك دون تشفير على هذا الجهاز.',0,'إزالة القفل',async p=>{if(pend||run)await pump();if(!await unseal(raw(),p))return'الرمز غير صحيح.';ck=null;save();toast('أُزيل القفل')})},
+locknow(){lockNow()},
+forgot(){if(confirm('ستُحذف الخطة المشفّرة من هذا الجهاز نهائيًا. هل أنت متأكد؟')){try{localStorage.removeItem(KEY)}catch{}locked=false;render()}},
 add(){const d=$('#dlg');d.innerHTML=`<h2 id="dt">ماذا تريد أن تضيف؟</h2><div class="addl">${[['plan','خطة جديدة','بطريقة SMART، مع خطوات ومواعيد'],['addstep','خطوة','في خطة موجودة'],['event','موعد','مرة واحدة أو متكرر'],['habit','عادة','بعدد مرات في الأسبوع'],['risk','خطر','باحتمال وأثر واستجابة'],['park','فكرة مؤجلة','إلى قائمة «ليس الآن»']].map(([a,l,t])=>`<button data-a="pick" data-k="${a}"><b>${l}</b><span class="small muted">${t}</span></button>`).join('')}</div><div class="acts"><button class="btn alt" data-a="closed">إلغاء</button></div>`;d.showModal()},
-pick(b){$('#dlg').close();if(!S){S=blank();commit()}const k=b.dataset.k;if(k==='event')tab='today';if(k==='habit')tab='habits';if(k==='risk')tab='risks';if(k==='park')tab='goals';render();A[k]({dataset:{}})},
+pick(b){$('#dlg').close();if(!S){S=blank();commit()}const k=b.dataset.k;if(k==='event'&&tab!=='cal')tab='today';if(k==='habit')tab='habits';if(k==='risk')tab='risks';if(k==='park')tab='goals';render();A[k]({dataset:{}})},
 plan(){planForm(null)},
 addstep(){if(!S.goals.length){toast('أضف خطة أولًا، ثم خطواتها');return}form('إضافة خطوة',[['t','الخطوة','text','',1],['g','في أي خطة؟','sel',S.goals[0].id,S.goals.map(g=>[g.id,esc(g.title)])],['due','الموعد','date','']],o=>{const g=S.goals.find(x=>x.id===String(o.g));g.steps.push({id:id(),t:o.t,due:o.due,done:'',ext:false});open.add(g.id);tab='goals'})},
 water(b){const d=D0(today());d.water=Math.min(30,Math.max(0,(d.water||0)+ +b.dataset.n));commit();if(d.water===S.cups&&b.dataset.n==='1')toast('أكملت ماء اليوم')},
@@ -379,24 +477,26 @@ step(b){const g=S.goals.find(x=>x.id===b.dataset.g),s=g.steps.find(x=>x.id===b.d
 park(b){E.park(b.dataset.i)},habit(b){E.habit(b.dataset.i)},risk(b){E.risk(b.dataset.i)},impact(b){E.impact(b.dataset.i)},
 event(b){E.event(b.dataset.i)},
 num(b){const g=S.goals.find(x=>x.id===b.dataset.g),o=prog(g);g.cur=Math.min(g.target,Math.max(0,(g.cur||0)+ +b.dataset.n));commit();if(o<100&&prog(g)===100)toast('تحقق الهدف')},
-top(b){const i=+b.dataset.i,x=D0(today()).top[i];if(!x.t.trim())return document.querySelector(`[data-top="${i}"]`).focus();x.d=!x.d;commit()},
+top(b){const i=+b.dataset.i,k=b.dataset.day||today(),x=D0(k).top[i];if(!x.t.trim())return document.querySelector(`[data-top="${i}"]`).focus();x.d=!x.d;commit()},
 dayed(b){const k=b.dataset.day,d=$('#dlg'),note=S.days[k]?.note;const draw=()=>{d.innerHTML=`<h2 id="dt">${WL[day(k).getDay()]} ${nice(k)}</h2><p class="muted">${hijri(k)}</p><div class="hab" style="margin-top:12px">${S.habits.map(h=>`<button aria-pressed="${!!h.log[k]}" data-h="${h.id}"><b>${esc(h.name)}</b><span class="small">${h.log[k]?'تمت':'اضغط لتسجيلها'}</span></button>`).join('')||'<p>لا توجد عادات.</p>'}</div>${S.days[k]?.mood&&!S.hide.mood?`<p style="margin-top:12px">المزاج: ${MOOD[S.days[k].mood-1]}</p>`:''}${S.days[k]?.water&&!S.hide.water?`<p>الماء: ${S.days[k].water} من ${S.cups} أكواب</p>`:''}${note?`<p style="margin-top:12px">${esc(note)}</p>`:''}<div class="acts"><button class="btn" data-a="closed">تم</button></div>`;d.querySelectorAll('[data-h]').forEach(q=>q.onclick=()=>{const h=S.habits.find(x=>x.id===q.dataset.h),i=q.dataset.h;h.log[k]?delete h.log[k]:h.log[k]=1;commit();draw();d.querySelector(`[data-h="${i}"]`).focus()})};draw();d.showModal()},
 log(b){const h=S.habits.find(x=>x.id===b.dataset.i),k=b.dataset.day;h.log[k]?delete h.log[k]:h.log[k]=1;commit()},
 undo(){if(undoS){S=JSON.parse(undoS);undoS=null;commit()}$('#toast').hidden=true},
-fresh(){S=blank();tab='goals';commit();try{navigator.storage?.persist?.()}catch{}},
+fresh(){S=blank();tab='goals';commit();try{navigator.storage?.persist?.()}catch{}if(globalThis.KhittaApp)A.lockset()},
 import(){$('#dlg').open&&$('#dlg').close();$('#file').value='';$('#file').click()},
-export(){$('#dlg').open&&$('#dlg').close();S.exported=today();commit();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download=`khitta-2027-backup-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4e3);toast('حُفظت النسخة في التنزيلات')},
-wipe(){$('#dlg').close();snap();S=null;try{localStorage.removeItem(KEY)}catch{}render();toast('مُسحت الخطة من هذا المتصفح',1)},
+async export(){$('#dlg').open&&$('#dlg').close();S.exported=today();commit();const body=ck?await seal(ck,JSON.stringify(S)):JSON.stringify(S,null,1);const fn=`khitta-2027-backup-${today()}${ck?'-encrypted':''}.json`;if(globalThis.KhittaApp){KhittaApp.save(fn,body);return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'application/json'}));a.download=fn;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4e3);toast('حُفظت النسخة في التنزيلات')},
+wipe(){if(ck){if(!confirm('ستُمسح الخطة المشفّرة من هذا الجهاز ولا يمكن التراجع. هل أنت متأكد؟'))return;$('#dlg').close();ck=null;undoS=null;S=null;try{localStorage.removeItem(KEY)}catch{}render();toast('مُسحت الخطة');return}$('#dlg').close();snap();S=null;try{localStorage.removeItem(KEY)}catch{}render();toast('مُسحت الخطة من هذا المتصفح',1)},
 closed(){Z=null;$('#dlg').close()},
-data(){const d=$('#dlg');d.innerHTML=`<h2 id="dt">الإعدادات</h2><div class="acts">${S?'<button class="btn alt" data-a="custom">تخصيص صفحة اليوم</button>':''}<button class="btn alt" data-a="theme">${document.documentElement.dataset.theme==='dark'?'المظهر الفاتح':'المظهر الداكن'}</button></div><h3 style="margin-top:22px">النسخ الاحتياطي</h3><p class="muted" style="margin-top:8px">خطتك محفوظة في هذا المتصفح فقط. لنقلها بين الهاتف والحاسوب، احفظ نسخة ثم استوردها على الجهاز الآخر. لا ترفع ملف النسخة إلى GitHub.</p><p class="small muted" style="margin-top:8px">${S?.exported?'آخر نسخة: '+nice(S.exported):''}</p><div class="acts">${S?'<button class="btn" data-a="export">حفظ نسخة</button>':''}<button class="btn alt" data-a="import">استيراد نسخة</button><button class="btn alt" data-a="closed">إغلاق</button>${S?'<button class="btn del" data-a="wipe">مسح الخطة</button>':''}</div>`;d.showModal()}
+data(){const d=$('#dlg');d.innerHTML=`<h2 id="dt">الإعدادات</h2><div class="acts">${S?'<button class="btn alt" data-a="custom">تخصيص صفحة اليوم</button>':''}<button class="btn alt" data-a="theme">${document.documentElement.dataset.theme==='dark'?'المظهر الفاتح':'المظهر الداكن'}</button></div>${S?`<h3 style="margin-top:22px">الحماية</h3><p class="muted" style="margin-top:8px">${ck?'الخطة مشفّرة، والنسخ الاحتياطية مشفّرة بالرمز نفسه.':'الخطة محفوظة دون تشفير. من يستخدم هذا الجهاز يستطيع قراءتها.'}</p><div class="acts">${ck?'<button class="btn" data-a="locknow">قفل الآن</button><button class="btn alt" data-a="lockoff">إزالة القفل</button>':'<button class="btn" data-a="lockset">قفل التطبيق برمز</button>'}</div>`:''}<h3 style="margin-top:22px">النسخ الاحتياطي</h3><p class="muted" style="margin-top:8px">خطتك محفوظة في هذا المتصفح فقط. لنقلها بين الهاتف والحاسوب، احفظ نسخة ثم استوردها على الجهاز الآخر. لا ترفع ملف النسخة إلى GitHub.</p><p class="small muted" style="margin-top:8px">${S?.exported?'آخر نسخة: '+nice(S.exported):''}</p><div class="acts">${S?'<button class="btn" data-a="export">حفظ نسخة</button>':''}<button class="btn alt" data-a="import">استيراد نسخة</button><button class="btn alt" data-a="closed">إغلاق</button>${S?'<button class="btn del" data-a="wipe">مسح الخطة</button>':''}</div>`;d.showModal()}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&Object.hasOwn(A,b.dataset.a))A[b.dataset.a](b)});
 document.addEventListener('toggle',e=>{const k=e.target.dataset?.d;if(k)e.target.open?open.add(k):open.delete(k)},true);
-document.addEventListener('input',e=>{const q=e.target;if(q.dataset?.top){D0(today()).top[+q.dataset.top].t=q.value;save();return}if(q.id==='dn'){D0(today()).note=q.value;save();return}const k=e.target.dataset?.r;if(k){(S.reviews[rm]??={a:'',b:'',c:''})[k]=e.target.value;save()}});
-document.addEventListener('change',e=>{if(e.target.id==='rm'){rm=+e.target.value;render()}});
-$('#file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;let o=null;try{o=clean(JSON.parse(await f.text()))}catch{}
-  if(!o){toast('هذا الملف ليس نسخة من خطة 2027. اختر ملفًا ينتهي بـ .json');return}
-  const had=!!S;if(had)snap();S=o;tab='today';commit();scrollTo(0,0);toast('استُوردت الخطة',had);try{navigator.storage?.persist?.()}catch{}});
+document.addEventListener('input',e=>{const q=e.target;if(q.dataset?.top){D0(q.dataset.day||today()).top[+q.dataset.top].t=q.value;save();return}if(q.dataset?.hr){const o=D0(cd);(o.hrs??={})[q.dataset.hr]=q.value;save();return}if(q.id==='cn'){D0(cd).note=q.value;save();return}if(q.id==='dn'){D0(today()).note=q.value;save();return}const k=e.target.dataset?.r;if(k){(S.reviews[rm]??={a:'',b:'',c:''})[k]=e.target.value;save()}});
+document.addEventListener('change',e=>{const q=e.target;if(q.id==='ram0'){S.ram0=q.value;commit();return}if(q.id==='rlen'){S.rlen=+q.value;commit();return}if(q.id==='rp'){(S.ram[rd]??={f:0,t:0,c:0,p:0}).p=Math.min(604,Math.max(0,Math.round(+q.value)||0));commit();return}if(e.target.id==='rm'){rm=+e.target.value;render()}});
+const take=o=>{const had=!!S;if(had)snap();S=o;tab='today';commit();scrollTo(0,0);toast('استُوردت الخطة',had);try{navigator.storage?.persist?.()}catch{}if(globalThis.KhittaApp&&!ck)setTimeout(A.lockset,300)};
+$('#file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;let j=null;try{j=JSON.parse(await f.text())}catch{}
+  if(isEnc(j)){if(!canLock()){toast('هذا المتصفح لا يتيح فك التشفير هنا.');return}ask('نسخة مشفّرة','اكتب الرمز الذي كان مستخدمًا عند حفظ هذه النسخة.',0,'استيراد',async p=>{const r=await unseal(j,p);if(!r)return'الرمز غير صحيح، أو الملف تالف.';if(!S)ck=r.c;take(r.d)});return}
+  const o=clean(j);if(!o){toast('هذا الملف ليس نسخة من خطة 2027. اختر ملفًا ينتهي بـ .json');return}take(o)});
+document.addEventListener('keydown',e=>{const h=e.target.dataset?.hr;if(h&&e.key==='Enter'&&!e.isComposing){e.preventDefault();$('#h'+(+h+1))?.focus()}});
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',setTheme);
 /* تحديث «اليوم» إن بقيت الصفحة مفتوحة */
 let seen=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&seen!==today()){seen=today();if(!$('#dlg').open)render()}});
